@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="/call/favicon.svg">
+<link rel="icon" type="image/png" href="/call/favicon.png">
+<link rel="apple-touch-icon" href="/call/favicon.png">
+<title>Free 30-minute consulting and demo call | Smarter Flow</title>
+<meta name="description" content="Book your free 30-minute consulting and demo call with a Smarter Flow consultant, if you qualify. Three quick steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/call/style.css?v=7.0.1">
+<link rel="stylesheet" href="/call/sf.css?v=3">
+<!-- THE ONE Smarter Flow call page (Landing Page Brain RULES.md H13, FB-2550; born 2026-12-03 with the funnels video
+     stamp, FB-2662). Every video reaches it by its own short link carrying utm_campaign=<video slug>; the words stay
+     video-neutral. Capture first, qualify second (H6): step 1 files the lead (worker POST /call/api/slides-optin,
+     offer "call"), step 2 the four questions (filed as offer fit | not-fit-gate | not-fit-region), step 3 the ONE
+     booking button for a fit, else the free resources of the video they came from. Sends no email and no text.
+     The qualify rule is the A2P funnel's (module3 site/config.js QUALIFY_RULES): change both together.
+     Source: ~/.claude/scripts/sf-call/site/ (repo jonathangosmarterflow/sf-call). -->
+</head>
+<body class="sf">
+<div class="bgfx"></div>
+<div class="hwrap">
+  <div class="hhead"><div class="wordmark">Smarter<b>Flow</b></div><div class="hpill">&#9733; Top-3 most-reviewed on the HighLevel Directory</div></div>
+<main>
+  <div class="top">
+    <span class="eyebrow">Free &middot; 30 minutes &middot; If you qualify</span>
+    <h1>Book your <em>free 30-minute consulting and demo&nbsp;call</em>.</h1>
+    <p class="sub">With a Smarter Flow consultant. Three quick steps, and if it is a fit you pick your time.</p>
+    <div class="trustmini"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Rated <b>5/5</b> across <b>65+ reviews</b> on the official HighLevel Directory</div>
+  </div>
+  <div class="offer one">
+    <section class="convo" id="card">
+      <div class="ctop"><div class="stepl" id="stepl">Step 1 of 3</div><div class="pbar"><i id="pbar"></i></div></div>
+
+      <div class="on" data-step="1" id="step1">
+        <div class="q">First, where can your consultant reach you?</div>
+    <form id="lead" class="qualify" novalidate>
+      <div class="field">
+        <label for="f-first" id="l-name">What's your name?</label>
+        <div class="namerow">
+          <input id="f-first" name="first_name" type="text" placeholder="First name" aria-label="First name" autocomplete="given-name" maxlength="60" required>
+          <input id="f-last" name="last_name" type="text" placeholder="Last name" aria-label="Last name" autocomplete="family-name" maxlength="60" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" placeholder="alex@business.com" inputmode="email" autocomplete="email" maxlength="120" required>
+      </div>
+      <div class="field">
+        <label for="f-phone">Phone</label>
+        <input id="f-phone" name="phone" type="text" placeholder="(555) 012-3456" inputmode="tel" autocomplete="tel" maxlength="32" required>
+        <p class="small">So your consultant can reach you about the call. Outside the US and Canada, start with your country code.</p>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="hp" tabindex="-1" autocomplete="off"></div>
+      <p class="status" id="st1" role="alert" aria-live="assertive"></p>
+      <button type="submit" class="btn cbtn" id="next1">Next: four quick questions &#8594;</button>
+      <p class="fine">We may email you about HighLevel and AI. Unsubscribe any time.</p>
+    </form>
+    <noscript><p class="small" style="margin-top:10px">This form needs JavaScript. Or email <a href="mailto:jonathan@gosmarterflow.com">jonathan@gosmarterflow.com</a>.</p></noscript>
+      </div>
+
+      <div data-step="2" id="dfy">
+        <div class="q">Four quick questions</div>
+        <p class="lead-in" id="leadin">The call is for businesses that may want us to do the work, at $55/hour.</p>
+    <form id="gate" class="qualify" novalidate>
+      <div class="field">
+        <label for="f-country">Where is your business based?</label>
+        <select id="f-country" name="country" required><option value="">Choose your country</option></select>
+        <p class="okline" id="region-note" role="status" hidden style="margin:10px 0 0">Free calls are not open in your country yet. You still get everything from the video, free.</p>
+      </div>
+      <fieldset class="field gate">
+        <legend>Are you interested in transferring your HighLevel sub-account to us?</legend>
+        <div class="pair">
+          <label class="choice"><input type="radio" name="transfer" value="yes"> Yes, I'm interested</label>
+          <label class="choice"><input type="radio" name="transfer" value="no"> No</label>
+        </div>
+        <p class="small" style="margin-top:8px">Either answer is fine.</p>
+      </fieldset>
+      <fieldset class="field gate">
+        <legend>Which describes you?</legend>
+        <div class="pair" style="grid-template-columns:1fr">
+          <label class="choice"><input type="radio" name="kind" value="agency"> An agency reselling HighLevel</label>
+          <label class="choice"><input type="radio" name="kind" value="business"> A business using HighLevel for itself</label>
+        </div>
+      </fieldset>
+      <fieldset class="field gate">
+        <legend>If you were to work with us, are you willing to pay $55/hour for consulting?</legend>
+        <div class="pair">
+          <label class="choice"><input type="radio" name="gate" value="yes"> Yes</label>
+          <label class="choice"><input type="radio" name="gate" value="no"> No</label>
+        </div>
+        <p class="small" style="margin-top:8px">No commitment.</p>
+      </fieldset>
+      <p class="status" id="fstatus" role="alert" aria-live="assertive"></p>
+      <button type="submit" class="btn cbtn" id="submit">See if I qualify &#8594;</button>
+    </form>
+      </div>
+
+      <div class="result" data-step="3" id="fit" aria-live="polite">
+        <div class="q">You can book a free call.</div>
+        <p>30 minutes, free, with a Smarter Flow consultant. You talk through what you want built, and if you want it done for you, he estimates the hours at $55/hour. No pressure to buy on the call.</p>
+        <a class="btn cbtn" id="book" href="#">Pick my time now &#8594;</a>
+      </div>
+
+      <div class="result" data-step="4" id="result" aria-live="polite">
+        <div class="q">You get everything from the video, free.</div>
+        <p id="r-why"></p>
+        <div id="r-free"></div>
+        <a class="btn cbtn alt" id="r-yt" href="https://www.youtube.com/@JonnyTheNomad" target="_blank" rel="noopener">Watch more HighLevel and AI videos &#8594;</a>
+      </div>
+    </section>
+  </div>
+</main>
+  <footer class="footer">
+    <div class="wordmark">Smarter<b>Flow</b></div>
+    HighLevel Certified &middot; <a href="https://gosmarterflow.com/privacy-policy">Privacy notice</a><br>
+    Questions? Email <a id="ask" href="mailto:jonathan@gosmarterflow.com">jonathan@gosmarterflow.com</a><br>
+    &copy; 2026 Smarter Flow &middot; All rights reserved
+  </footer>
+</div>
+<script src="/call/track.js?v=1" data-root="/call/" data-page="call" data-v="1.0.0"></script>
+<script>
+var QUALIFY_RULES = {
+  tier1: ["US","CA"],
+  tier2: ["GB","IE","DE","FR","NL","BE","LU","AT","CH","IT","ES","PT","DK","SE","NO","FI","IS","PL","CZ","EE","LT","LV","SK","SI","HR","GR","MT","CY","HU","RO","BG","AU","NZ"],
+  bookingUrl: "https://ai.gosmarterflow.com/book",
+  source: "sf-call-page"
+};
+/* The free resources of each video, shown to a visitor who is not a fit (by the utm_campaign they arrived with). */
+var VIDEO_FREE = {
+  "jn-funnels-outside-highlevel": [["Get the free Funnel Builder", "/build/kit"], ["Get the free slide deck", "/build/deck"]],
+  "j1-a2p": [["Get the free A2P Approval Agent", "/a2p/agent"], ["Get the free slide deck", "/a2p/slides"]],
+  "a2p-approval-engine": [["Get the free A2P Approval Agent", "/a2p/agent"], ["Get the free slide deck", "/a2p/slides"]]
+};
+var COUNTRIES = [
+  ["US","United States","North America"],["CA","Canada","North America"],["GB","United Kingdom","Europe"],["AU","Australia","Oceania"],["NZ","New Zealand","Oceania"],
+  ["IE","Ireland","Europe"],["DE","Germany","Europe"],["FR","France","Europe"],["NL","Netherlands","Europe"],["BE","Belgium","Europe"],["LU","Luxembourg","Europe"],
+  ["AT","Austria","Europe"],["CH","Switzerland","Europe"],["IT","Italy","Europe"],["ES","Spain","Europe"],["PT","Portugal","Europe"],["DK","Denmark","Europe"],
+  ["SE","Sweden","Europe"],["NO","Norway","Europe"],["FI","Finland","Europe"],["IS","Iceland","Europe"],["PL","Poland","Europe"],["CZ","Czechia","Europe"],
+  ["EE","Estonia","Europe"],["LT","Lithuania","Europe"],["LV","Latvia","Europe"],["SK","Slovakia","Europe"],["SI","Slovenia","Europe"],["HR","Croatia","Europe"],
+  ["GR","Greece","Europe"],["MT","Malta","Europe"],["CY","Cyprus","Europe"],["HU","Hungary","Europe"],["RO","Romania","Europe"],["BG","Bulgaria","Europe"],
+  ["MX","Mexico","North America"],["BR","Brazil","South America"],["AR","Argentina","South America"],["CO","Colombia","South America"],["CL","Chile","South America"],
+  ["PE","Peru","South America"],["PH","Philippines","Asia"],["IN","India","Asia"],["PK","Pakistan","Asia"],["BD","Bangladesh","Asia"],["ID","Indonesia","Asia"],
+  ["MY","Malaysia","Asia"],["SG","Singapore","Asia"],["VN","Vietnam","Asia"],["TH","Thailand","Asia"],["AE","United Arab Emirates","Asia"],["SA","Saudi Arabia","Asia"],
+  ["IL","Israel","Asia"],["TR","Turkey","Asia"],["NG","Nigeria","Africa"],["KE","Kenya","Africa"],["GH","Ghana","Africa"],["ZA","South Africa","Africa"],
+  ["EG","Egypt","Africa"],["MA","Morocco","Africa"],["JM","Jamaica","North America"],["PR","Puerto Rico","North America"],["XX","Somewhere else","Other"]
+];
+function sfTier(code){ var R=QUALIFY_RULES; return R.tier1.indexOf(code)>-1?1:(R.tier2.indexOf(code)>-1?2:3); }
+function sfQualified(a){ return a.gate==="yes" && sfTier(a.country)!==3; }
+(function(){
+  var API='/call/api/slides-optin';
+  var f1=document.getElementById('lead'), st1=document.getElementById('st1'), b1=document.getElementById('next1'), LABEL1=b1.textContent;
+  var f=document.getElementById('gate'), st=document.getElementById('fstatus'), btn=document.getElementById('submit'), LABEL=btn.textContent;
+  var sel=document.getElementById('f-country'), rn=document.getElementById('region-note');
+  var lead=null;   /* kept in memory only, for the second post; never in an address, never in an event */
+  sel.innerHTML='<option value="">Choose your country</option>'+COUNTRIES.map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>';}).join('');
+  function tr(n,p){ try{ if(window.sfTrack) sfTrack(n,p||{}); }catch(e){} }
+  function utm(content){
+    var q=new URLSearchParams(), d={utm_source:'youtube',utm_medium:'video',utm_campaign:'sf-call',utm_content:content};
+    Object.keys(d).forEach(function(k){ q.set(k,d[k]); });
+    try{ var inq=new URLSearchParams(location.search); ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if(inq.get(k)) q.set(k,inq.get(k).slice(0,80)); }); }catch(e){}
+    return q;
+  }
+  function val(name){var el=f.querySelector('[name="'+name+'"]:checked')||f.elements[name];return el&&el.value!=null?String(el.value).trim():'';}
+  function country(code){for(var i=0;i<COUNTRIES.length;i++){if(COUNTRIES[i][0]===code)return COUNTRIES[i];}return [code,code,'Other'];}
+  function show(n){
+    [].forEach.call(document.querySelectorAll('[data-step]'),function(x){ x.classList.toggle('on', x.getAttribute('data-step')===String(n)); });
+    document.getElementById('stepl').textContent=(n===3?'Step 3 of 3':(n===4?'Your free resources':'Step '+n+' of 3'));
+    document.getElementById('pbar').style.width=(n===1?33:(n===2?66:100))+'%';
+    try{ window.scrollTo(0,0); }catch(e){}
+    tr('step',{step:n});
+  }
+  function need(form, box0, msg, el, before){
+    [].forEach.call(form.querySelectorAll('[aria-invalid]'),function(x){x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby');});
+    var box=el&&el.closest?el.closest('.field'):null;
+    if(box) box.appendChild(box0); else form.insertBefore(box0,before);
+    box0.textContent=msg; box0.className='status show';
+    if(el){ el.setAttribute('aria-invalid','true'); el.setAttribute('aria-describedby',box0.id); try{el.focus({preventScroll:true});}catch(e){el.focus();} }
+    try{ (box||box0).scrollIntoView({block:'center'}); }catch(e){}
+    return false;
+  }
+  function post(body, ms){
+    var ctl=window.AbortController?new AbortController():null, timer=ctl?setTimeout(function(){ try{ctl.abort();}catch(e){} },ms):null;
+    return fetch(API,{method:'POST',credentials:'same-origin',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined})
+      .then(function(r){ if(timer) clearTimeout(timer); return r.json().then(function(j){ j.status=r.status; return j; },function(){ return {status:r.status}; }); })
+      ['catch'](function(){ if(timer) clearTimeout(timer); return {status:0}; });
+  }
+  var EMAIL=/^[^\s@<>"',;:()[\]\\]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,24}$/i;
+  var MSG={first_name:'Type your first name (letters only).',last_name:'Type your last name (letters only).',email:'That email looks off. Check it and try again.',phone:'Type your phone number, with the country code outside the US and Canada.'};
+  /* STEP 1: who they are. The lead is filed first; a worker error or a timeout never strands a human (they go on). */
+  f1.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(b1.disabled) return;
+    var a={first_name:f1.elements.first_name.value.trim(), last_name:f1.elements.last_name.value.trim(), email:f1.elements.email.value.trim(), phone:f1.elements.phone.value.trim(), hp:f1.elements.hp.value};
+    var n=a.phone.replace(/\D/g,'').length;
+    if(!a.first_name||/https?:|www\.|@/i.test(a.first_name)) return need(f1,st1,MSG.first_name,f1.elements.first_name,b1);
+    if(!a.last_name||/https?:|www\.|@/i.test(a.last_name)) return need(f1,st1,MSG.last_name,f1.elements.last_name,b1);
+    if(!EMAIL.test(a.email)) return need(f1,st1,MSG.email,f1.elements.email,b1);
+    if(!/^\+?[0-9 ().-]{7,24}$/.test(a.phone)||n<7||n>15) return need(f1,st1,MSG.phone,f1.elements.phone,b1);
+    st1.className='status'; b1.disabled=true; b1.textContent='One moment...';
+    utm('call').forEach(function(v,k){ a[k]=v; });
+    a.offer='call';
+    tr('submit',{sel:'call-1'});
+    post(a, 6000).then(function(j){
+      b1.disabled=false; b1.textContent=LABEL1;
+      if(j.status===400&&MSG[j.field]&&f1.elements[j.field]) return need(f1,st1,MSG[j.field],f1.elements[j.field],b1);
+      lead=a; show(2);
+    });
+  });
+  /* STEP 2: the four questions. A visitor from a country without free calls is told at once and asked nothing more. */
+  sel.addEventListener('change',function(){
+    var c=sel.value, out=!!c && sfTier(c)===3;
+    rn.hidden=!out;
+    [].forEach.call(f.querySelectorAll('fieldset.gate'),function(x){ x.style.display=out?'none':''; });
+    btn.textContent=out?'Get my free resources':LABEL;
+    st.className='status';
+  });
+  function freeResult(why){
+    var W={gate:'The free call is for done-for-you work, so the free resources are your best next step. They have everything we use.',
+           region:'Free calls are not open in your country yet. The free resources have everything we use, so you can still get this done.'};
+    document.getElementById('r-why').textContent=W[why]||W.gate;
+    var camp=utm('call-result').get('utm_campaign'), list=Object.prototype.hasOwnProperty.call(VIDEO_FREE,camp)?VIDEO_FREE[camp]:[], box=document.getElementById('r-free');
+    box.innerHTML='';
+    list.forEach(function(x,i){ var a=document.createElement('a'); a.className='btn cbtn'+(i?' alt':''); a.href=x[1]+'?'+utm('call-result').toString(); a.textContent=x[0]+' →'; box.appendChild(a); });
+    show(4);
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(btn.disabled) return;
+    if(!val('country')) return need(f,st,'Choose your country.',sel,btn);
+    var c=val('country'), out=sfTier(c)===3;
+    if(!out){
+      if(!val('transfer')) return need(f,st,'Answer the question, yes or no.',f.querySelector('input[name=transfer]'),btn);
+      if(!val('kind')) return need(f,st,'Choose the one that describes you.',f.querySelector('input[name=kind]'),btn);
+      if(!val('gate')) return need(f,st,'Answer the question, yes or no.',f.querySelector('input[name=gate]'),btn);
+    }
+    st.className='status'; f.insertBefore(st,btn);
+    var a={country:c, gate:out?'':val('gate')}, ok=!out && sfQualified(a);
+    var q=utm('call');
+    q.set('source',QUALIFY_RULES.source); q.set('q_country',c); q.set('q_continent',country(c)[2]); q.set('q_tier',String(sfTier(c)));
+    if(!out){ q.set('q_gate',a.gate); q.set('q_transfer',val('transfer')); q.set('q_kind',val('kind')); }
+    btn.disabled=true; btn.textContent='One moment...';
+    var offer=ok?'fit':(out?'not-fit-region':'not-fit-gate');
+    tr('submit',{sel:'call-2:'+offer});
+    var done=lead?post({first_name:lead.first_name,last_name:lead.last_name,email:lead.email,phone:lead.phone,hp:'',offer:offer,
+                        utm_source:lead.utm_source,utm_medium:lead.utm_medium,utm_campaign:lead.utm_campaign,utm_content:lead.utm_content,utm_term:'q_'+c+'_'+(a.gate||'na')}, 4000)
+                 :Promise.resolve({status:0});
+    done.then(function(){
+      btn.disabled=false; btn.textContent=LABEL;
+      if(ok){ document.getElementById('book').href=QUALIFY_RULES.bookingUrl+'?'+q.toString(); show(3); return; }
+      freeResult(out?'region':'gate');
+    });
+  });
+  window.__sfCall={rules:QUALIFY_RULES, qualified:sfQualified, tierOf:sfTier, api:API};
+})();
+</script>
+</body>
+</html>
